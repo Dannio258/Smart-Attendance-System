@@ -4,7 +4,6 @@ import "@fontsource/roboto-mono/400.css";
 import "@fontsource/roboto-mono/500.css";
 import "./styles/index.css";
 import App from "./app/App";
-
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <App />
