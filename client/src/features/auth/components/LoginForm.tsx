@@ -33,7 +33,9 @@ export default function LoginForm({ onSubmit }: LoginFormProps) {
       </h2>
       <form
         noValidate
-        onSubmit={handleSubmit((data) => onSubmit(data, reset))}
+        onSubmit={
+          handleSubmit((data) => onSubmit(data, reset))
+        }
         className="flex flex-col gap-7"
       >
         <FormField label="Email address" error={errors.email?.message} required>

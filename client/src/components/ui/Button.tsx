@@ -12,6 +12,10 @@ export default function Button({
   ...props
 }: ButtonProps) {
   return (
-    <button {...props} type={type} className={`${buttonClasses(variant)} ${className}`} />
+    <button
+      {...props}
+      type={type}
+      className={`${buttonClasses(variant)} ${className}`}
+    />
   );
 }
