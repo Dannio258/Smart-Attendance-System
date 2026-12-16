@@ -1,4 +1,4 @@
-import { homeByRole, testRole } from "../../features/auth/testRole";
+import { home, role } from "../../features/auth/session";
 import { Navigate, Outlet } from "react-router";
 import type { Role } from "../../types/auth";
 
@@ -7,8 +7,8 @@ type RoleGuardProps = {
 };
 
 export default function RoleGuard({ allowedRole }: RoleGuardProps) {
-  if (testRole !== allowedRole) {
-    return <Navigate to={homeByRole[testRole]} replace />;
+  if (role !== allowedRole) {
+    return <Navigate to={home} replace />;
   }
 
   return <Outlet />;

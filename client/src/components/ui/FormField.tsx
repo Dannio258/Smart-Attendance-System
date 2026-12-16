@@ -28,7 +28,9 @@ export default function FormField({
   return (
     <div className="flex flex-col gap-1">
       <div className="flex items-center justify-between gap-2">
-        <label htmlFor={id} className="text-sm text-text-white">{label}</label>
+        <label htmlFor={id} className="text-sm text-text-white">
+          {label}
+        </label>
         {action}
       </div>
       {children({

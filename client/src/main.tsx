@@ -12,53 +12,48 @@ import RoleGuard from "./components/layout/RoleGuard";
 
 import CheckInPage from "./features/attendance/pages/CheckInPage";
 import LoginPage from "./features/auth/pages/LoginPage";
+import AttendancePage from "./features/attendance/pages/AttendancePage";
+import LessonsPage from "./features/lessons/pages/LessonsPage";
 
-function SectionPlaceholder({ title }: { title: string }) {
-  return (
-    <>
-      <h1 className="text-text text-3xl font-bold">{title}</h1>
-      <p className="text-text-muted mt-4">This page is not available yet.</p>
-    </>
-  );
-}
+import AttendanceProvider from "./features/attendance/AttendanceProvider";
+import AdminDirectory from "./features/admin/AdminDirectory";
+import ManagerPage from "./features/admin/pages/ManagerPage";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <BrowserRouter>
-      <Routes>
-        {/* Public routes */}
-        <Route element={<Layout />}>
-          <Route index element={<CheckInPage />} />
-          <Route path="login" element={<LoginPage />} />
-        </Route>
+      <AdminDirectory>
+        <AttendanceProvider>
+          <Routes>
+            {/* Public routes */}
+            <Route element={<Layout />}>
+              <Route index element={<CheckInPage />} />
+              <Route path="login" element={<LoginPage />} />
+            </Route>
 
-        {/* Authenticated routes */}
-        <Route element={<AuthenticatedLayout />}>
-          {/* Teacher routes */}
-          <Route element={<RoleGuard allowedRole="Teacher" />}>
-            <Route
-              path="attendance"
-              element={<SectionPlaceholder title="Attendance" />}
-            />
-            <Route
-              path="lessons"
-              element={<SectionPlaceholder title="Lessons" />}
-            />
-          </Route>
+            {/* Authenticated routes */}
+            <Route element={<AuthenticatedLayout />}>
+              {/* Teacher routes */}
+              <Route element={<RoleGuard allowedRole="Teacher" />}>
+                <Route path="attendance" element={<AttendancePage />} />
+                <Route path="lessons" element={<LessonsPage />} />
+              </Route>
 
-          {/* Admin routes */}
-          <Route element={<RoleGuard allowedRole="Admin" />}>
-            <Route
-              path="students"
-              element={<SectionPlaceholder title="Students" />}
-            />
-            <Route
-              path="staff"
-              element={<SectionPlaceholder title="Staff" />}
-            />
-          </Route>
-        </Route>
-      </Routes>
+              {/* Admin routes */}
+              <Route element={<RoleGuard allowedRole="Admin" />}>
+                <Route
+                  path="students"
+                  element={<ManagerPage key="students" students />}
+                />
+                <Route
+                  path="staff"
+                  element={<ManagerPage key="staff" students={false} />}
+                />
+              </Route>
+            </Route>
+          </Routes>
+        </AttendanceProvider>
+      </AdminDirectory>
     </BrowserRouter>
   </StrictMode>,
 );

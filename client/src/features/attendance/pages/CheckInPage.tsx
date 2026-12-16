@@ -1,38 +1,46 @@
 import { useState } from "react";
-
 import CheckInHeader from "../../../components/common/CheckInHeader";
 import LessonBanner from "../../../components/common/LessonBanner";
 import { ScanForm } from "../../../components/common/ScanForm";
+import { useSchoolTime } from "../../../lib/schoolTime";
+import { currentLesson } from "../../lessons/schedule";
+import { useAttendance } from "../AttendanceProvider";
 
-import type { Lesson } from "../../../types/attendance";
+const messages = {
+  Present: "Checked in — Present",
+  Late: "Checked in — Late",
+  invalid: "ID not recognised for this class.",
+  duplicate: "Attendance already recorded.",
+  closed: "No ongoing lesson",
+};
 
-export default function CheckInPage() {
-  const [submittedStudentId, setSubmittedStudentId] = useState<string | null>(
-    null,
+function LessonScan() {
+  const { checkIn } = useAttendance();
+  const [message, setMessage] = useState("");
+  return (
+    <>
+      <ScanForm onScan={(id) => setMessage(messages[checkIn(id)])} />
+      <p role="status" className="mt-4 text-sm text-text-white">
+        {message}
+      </p>
+    </>
   );
-
-  const lesson: Lesson = {
-    name: "Software Engineering",
-    timeRange: "10:30 AM – 12:00 PM",
-  };
-
-  // const lesson: Lesson | null = null;
-
+}
+export default function CheckInPage() {
+  const { date, time } = useSchoolTime();
+  const lesson = currentLesson(date, time);
   return (
     <div className="flex flex-1 flex-col items-center justify-center py-8 text-center">
       <CheckInHeader />
-      <LessonBanner lesson={lesson} />
-
-      {lesson && (
+      {import.meta.env.DEV ? (
         <>
-          <ScanForm onScan={setSubmittedStudentId} />
-
-          {submittedStudentId && (
-            <p className="mt-4 text-center text-sm text-white/90">
-              Submitted student ID: {submittedStudentId}
-            </p>
-          )}
+          <LessonBanner lesson={lesson ?? null} />
+          {lesson && <LessonScan key={lesson.id} />}
         </>
+      ) : (
+        <p className="text-text-muted">
+          Check-in is unavailable. Please contact your teacher.
+        </p>
       )}
     </div>
   );

@@ -1,3 +1,4 @@
+import { endSession } from "../../features/auth/session";
 import type { Role } from "../../types/auth";
 import { useRef } from "react";
 import { useNavigate } from "react-router";
@@ -15,7 +16,7 @@ export default function SidebarUser({ name, role }: SidebarUserProps) {
   const confirmation = useRef<HTMLDialogElement>(null);
 
   function signOut() {
-    sessionStorage.removeItem("isAuthenticated");
+    endSession();
 
     navigate("/", { replace: true });
   }
@@ -49,7 +50,8 @@ export default function SidebarUser({ name, role }: SidebarUserProps) {
           </Button>
 
           <Button
-            className="bg-text-white text-background text-sm"
+            variant="neutral"
+            className="text-sm"
             onClick={() => confirmation.current?.close()}
           >
             Cancel
@@ -59,4 +61,3 @@ export default function SidebarUser({ name, role }: SidebarUserProps) {
     </>
   );
 }
-

@@ -1,12 +1,12 @@
-import { homeByRole, testRole } from "../testRole";
+import { home, demoEnabled, startSession } from "../session";
 import { useNavigate } from "react-router";
 import LoginForm from "../components/LoginForm";
 
 export default function LoginPage() {
   const navigate = useNavigate();
 
-  if (!import.meta.env.DEV) {
-    return <p className="text-text-muted">Staff login is not connected yet.</p>;
+  if (!demoEnabled) {
+    return <p className="text-text-muted">Staff login is unavailable.</p>;
   }
 
   return (
@@ -14,11 +14,11 @@ export default function LoginPage() {
       <div className="w-full max-w-lg">
         <LoginForm
           onSubmit={(_data, reset) => {
-            sessionStorage.setItem("isAuthenticated", "true");
+            startSession();
 
             reset();
 
-            navigate(homeByRole[testRole], {
+            navigate(home, {
               replace: true,
             });
           }}
@@ -27,4 +27,3 @@ export default function LoginPage() {
     </div>
   );
 }
-

@@ -1,10 +1,9 @@
+import { signedIn } from "../../features/auth/session";
 import { Navigate, Outlet } from "react-router";
 import Sidebar from "../ui/Sidebar";
 
 export default function AuthenticatedLayout() {
-  const isAuthenticated = sessionStorage.getItem("isAuthenticated") === "true";
-
-  if (!import.meta.env.DEV || !isAuthenticated) {
+  if (!signedIn()) {
     return <Navigate to="/login" replace />;
   }
 
@@ -12,7 +11,7 @@ export default function AuthenticatedLayout() {
     <div className="bg-background flex min-h-dvh">
       <Sidebar />
 
-      <main className="min-w-0 flex-1">
+      <main className="min-w-0 flex-1 bg-text-muted text-background">
         <div className="mx-auto w-[90%] py-8">
           <Outlet />
         </div>
@@ -20,4 +19,3 @@ export default function AuthenticatedLayout() {
     </div>
   );
 }
-

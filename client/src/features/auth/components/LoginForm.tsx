@@ -33,9 +33,7 @@ export default function LoginForm({ onSubmit }: LoginFormProps) {
       </h2>
       <form
         noValidate
-        onSubmit={
-          handleSubmit((data) => onSubmit(data, reset))
-        }
+        onSubmit={handleSubmit((data) => onSubmit(data, reset))}
         className="flex flex-col gap-7"
       >
         <FormField label="Email address" error={errors.email?.message} required>
@@ -76,17 +74,12 @@ export default function LoginForm({ onSubmit }: LoginFormProps) {
           )}
         </FormField>
 
-        <Button
-          className="py-3"
-          type="submit"
-          disabled={isSubmitting}
-        >
+        <Button className="py-3" type="submit" disabled={isSubmitting}>
           {isSubmitting ? "Logging in..." : "Log in"}
         </Button>
       </form>
-      <Modal ref={confirmation} title="Confirmation">
-        <p>Your request has been sent!</p>
-        <p>Contact school IT for further information.</p>
+      <Modal ref={confirmation} title="Password help">
+        <p>Contact school IT for a password reset.</p>
       </Modal>
     </>
   );
